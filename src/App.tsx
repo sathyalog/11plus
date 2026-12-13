@@ -1,0 +1,52 @@
+import { useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Layout } from './components/layout'
+import { useStore } from './lib/store'
+import AboutPage from './pages/about'
+import CountiesPage, { CountyDetail } from './pages/counties'
+import { ExamReview, ExamRun, ExamsPage } from './pages/exams'
+import HomePage from './pages/home'
+import { LearnPage, TopicPage } from './pages/learn'
+import LoginPage from './pages/login'
+import Onboarding from './pages/onboarding'
+import ParentPage from './pages/parent'
+import WorksheetsPage from './pages/worksheets'
+import { PracticePage, PracticeRun } from './pages/practice'
+import PlanPage from './pages/plan'
+import { SchoolDetail, SchoolsPage } from './pages/schools'
+
+function Protected({ children }: { children: React.ReactNode }) {
+  const { me } = useStore()
+  if (!me) return <Navigate to="/login" replace />
+  if (!me.onboarded) return <Navigate to="/welcome" replace />
+  return <Layout>{children}</Layout>
+}
+
+export default function App() {
+  const { me } = useStore()
+  const { pathname } = useLocation()
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/welcome" element={me ? <Onboarding /> : <Navigate to="/login" replace />} />
+      <Route path="/" element={<Protected><HomePage /></Protected>} />
+      <Route path="/about" element={<Protected><AboutPage /></Protected>} />
+      <Route path="/counties" element={<Protected><CountiesPage /></Protected>} />
+      <Route path="/counties/:id" element={<Protected><CountyDetail /></Protected>} />
+      <Route path="/schools" element={<Protected><SchoolsPage /></Protected>} />
+      <Route path="/schools/:id" element={<Protected><SchoolDetail /></Protected>} />
+      <Route path="/plan" element={<Protected><PlanPage /></Protected>} />
+      <Route path="/learn" element={<Protected><LearnPage /></Protected>} />
+      <Route path="/learn/:topicId" element={<Protected><TopicPage /></Protected>} />
+      <Route path="/practice" element={<Protected><PracticePage /></Protected>} />
+      <Route path="/practice/:topicId" element={<Protected><PracticeRun /></Protected>} />
+      <Route path="/worksheets" element={<Protected><WorksheetsPage /></Protected>} />
+      <Route path="/exams" element={<Protected><ExamsPage /></Protected>} />
+      <Route path="/exams/:examId" element={<Protected><ExamRun /></Protected>} />
+      <Route path="/exams/review/:attemptId" element={<Protected><ExamReview /></Protected>} />
+      <Route path="/parent" element={<Protected><ParentPage /></Protected>} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
+}

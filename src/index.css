@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+  --color-background: #0d1233;
+  --color-foreground: #e9ecff;
+  --color-card: #161c47;
+  --color-muted: #232b66;
+  --color-muted-foreground: #9aa4e0;
+  --color-border: #2c3578;
+  --color-primary: #4cc9f0;
+  --color-primary-foreground: #0d1233;
+  --color-secondary: #ffd166;
+  --color-secondary-foreground: #3a2500;
+  --color-success: #4be39a;
+  --color-danger: #ff6b7a;
+  --color-accent: #ff6ec7;
+  --radius-xl: 1.25rem;
+}
+
+html, body, #root { min-height: 100%; }
+body { background: radial-gradient(circle at 20% 0, #25307a 0, #0d1233 55%) fixed; color: var(--color-foreground); font-family: var(--font-sans); }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(1.5px 1.5px at 20px 30px, #fff8, transparent), radial-gradient(1px 1px at 90px 80px, #fff6, transparent), radial-gradient(1.5px 1.5px at 160px 20px, #fff7, transparent);
+  background-size: 200px 120px; }
+#root { position: relative; z-index: 1; }
+select { color: var(--color-foreground); }
+select option { background: #161c47; color: #e9ecff; }
+input[type="date"] { color-scheme: dark; }
+@media print {
+  .no-print { display: none !important; }
+  :root { --color-background: #fff; --color-card: #fff; --color-foreground: #111; --color-muted: #eee; --color-muted-foreground: #444; --color-border: #bbb; --color-primary: #333; --color-primary-foreground: #fff; }
+  body { background: #fff !important; } body::before { display: none; }
+}

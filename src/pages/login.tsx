@@ -72,7 +72,7 @@ export default function LoginPage() {
           {mode === 'new' && (
             <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); void doCreate() }}>
               <h2 className="text-xl font-extrabold">Create your profile</h2>
-              <div><Label>Your name</Label><Input value={name} onChange={(e) => setName(e.target.value)} maxLength={20} placeholder="e.g. Aarav" /></div>
+              <div><Label>Your name</Label><Input value={name} onChange={(e) => setName(e.target.value)} maxLength={20} placeholder="e.g. Vihaan" /></div>
               <div><Label>Pick your icon</Label>
                 <div className="flex flex-wrap gap-2">
                   {AVATARS.map((a) => (

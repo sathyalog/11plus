@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { questionsForTopic } from '@/data/questions'
 import { SUBJECTS } from '@/data/subjects'
-import { topicById, topicsBySubject } from '@/data/topics'
+import { chaptersOf, topicById, topicsBySubject } from '@/data/topics'
 import { useStore } from '@/lib/store'
 
 export function PracticePage() {
@@ -21,17 +21,22 @@ export function PracticePage() {
         {SUBJECTS.map((s) => (
           <section key={s.id}>
             <h2 className="mb-3 text-2xl font-black">{s.emoji} {s.name}</h2>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {topicsBySubject(s.id).map((t) => {
-                const n = questionsForTopic(t.id).length
-                return (
-                  <Card key={t.id} className={n === 0 ? 'opacity-60' : ''}><CardHeader><CardTitle>{t.name}</CardTitle></CardHeader><CardContent className="flex items-center justify-between gap-2">
-                    <div className="flex gap-1"><Badge variant="muted">{n} questions</Badge>{done.has(t.id) && <Badge variant="success">done</Badge>}</div>
-                    {n > 0 ? <Button asChild size="sm"><Link to={`/practice/${t.id}`}>Start</Link></Button> : <span className="text-sm text-muted-foreground">coming soon</span>}
-                  </CardContent></Card>
-                )
-              })}
-            </div>
+            {chaptersOf(topicsBySubject(s.id)).map((ch) => (
+              <div key={ch.chapter ?? 'all'} className="mb-5">
+                {ch.chapter && <h3 className="mb-2 text-lg font-extrabold text-secondary">{ch.chapter}</h3>}
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {ch.topics.map((t) => {
+                    const n = questionsForTopic(t.id).length
+                    return (
+                      <Card key={t.id} className={n === 0 ? 'opacity-60' : ''}><CardHeader><CardTitle>{t.name}</CardTitle></CardHeader><CardContent className="flex items-center justify-between gap-2">
+                        <div className="flex gap-1"><Badge variant="muted">{n} questions</Badge>{done.has(t.id) && <Badge variant="success">done</Badge>}</div>
+                        {n > 0 ? <Button asChild size="sm"><Link to={`/practice/${t.id}`}>Start</Link></Button> : <span className="text-sm text-muted-foreground">coming soon</span>}
+                      </CardContent></Card>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
           </section>
         ))}
       </div>

@@ -16,6 +16,8 @@ export interface Topic {
   /** true if it appears in the Master Brain Academy syllabus PDF, false if added from county research */
   inSyllabus: boolean
   year: string
+  /** optional chapter heading used to group topics inside a subject (English uses Grammar, Punctuation, Comprehension, Spelling) */
+  chapter?: string
   blurb: string
   theory: Theory
 }

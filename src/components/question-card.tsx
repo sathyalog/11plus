@@ -49,7 +49,7 @@ export function QuestionCard({ q, number, value, onChange, review, showKey }: Pr
   const textOk = q.type === 'text' && value.toLowerCase().replace(/[^a-z0-9]/g, '') === q.answer.toLowerCase().replace(/[^a-z0-9]/g, '')
   return (
     <div className="space-y-4">
-      {q.passage && <div className="rounded-xl border border-secondary/40 bg-secondary/10 p-4 text-base leading-relaxed">{q.passage}</div>}
+      {q.passage && <div className="whitespace-pre-line rounded-xl border border-secondary/40 bg-secondary/10 p-4 text-base leading-relaxed">{q.passage}</div>}
       <div className="flex gap-3">
         {number !== undefined && <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-extrabold text-primary-foreground">{number}</div>}
         <p className="pt-0.5 text-lg font-bold">{q.prompt}</p>

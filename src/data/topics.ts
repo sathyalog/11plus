@@ -1,3 +1,4 @@
+import { ENGLISH_TOPICS } from './english-topics'
 import type { Topic } from './types'
 
 const T = (t: Topic) => t
@@ -49,31 +50,8 @@ export const TOPICS: Topic[] = [
       tips: ['Draw a bar and shade it.', 'Whatever you do to the top, do to the bottom.'] } }),
 
   // ───────── ENGLISH ─────────
-  T({ id: 'grammar', subject: 'english', name: 'Grammar & word types', inSyllabus: true, year: 'Year 4',
-    blurb: 'Nouns (proper, common, abstract, concrete), past tense, collective nouns, plurals.',
-    theory: { intro: 'Grammar is how words are built into sentences.',
-      points: ['Common noun: a general name (dog). Proper noun: a special name with a capital (London).', 'Concrete nouns can be touched (table); abstract nouns are ideas or feelings (bravery, joy).', 'Collective nouns name groups: a flock of sheep, a pack of wolves.', 'Past tense: most verbs add -ed, irregular ones change (buy → bought, swim → swam).', 'Plurals: add -s, -es (box → boxes), change y → ies (baby → babies), or irregular (child → children).'],
-      examples: [{ q: 'Is "kindness" abstract or concrete?', a: 'Abstract: you cannot touch it.' }],
-      tips: ['Learn irregular verbs in small groups.'] } }),
-  T({ id: 'punctuation', subject: 'english', name: 'Punctuation', inSyllabus: true, year: 'Year 4',
-    blurb: 'Full stops, commas, ! ?, apostrophes and speech marks.',
-    theory: { intro: 'Punctuation tells the reader where to pause and what each sentence means.',
-      points: ['Sentences begin with a capital and end with . ? or !', 'Commas separate items in a list and follow openers (Suddenly, ...).', 'Apostrophe of possession: the dog\'s bone (one dog), the dogs\' bones (many dogs).', 'Apostrophe of contraction: do not → don\'t.', 'Speech marks go around the words spoken: "Where are you going?" asked Mum.'],
-      examples: [{ q: 'Punctuate: where are you going asked mum', a: '"Where are you going?" asked Mum.' }],
-      tips: ['Its (belongs to it) has no apostrophe. It\'s means it is.'] } }),
-  T({ id: 'comprehension', subject: 'english', name: 'Comprehension', inSyllabus: true, year: 'Year 4',
-    blurb: 'Retrieval, inference, vocabulary and phrases.',
-    theory: { intro: 'Comprehension means understanding what you read, and proving it with evidence.',
-      points: ['Retrieval: the answer is written in the text. Find it and copy exactly.', 'Inference: the text hints, you work it out (he put on a jumper, so he was cold).', 'Vocabulary: use the sentence around a word to work out its meaning.', 'Always answer in a full sentence and back it up with a quote when asked.'],
-      examples: [{ q: '"The wind howled." What does this tell you?', a: 'The wind was loud and strong.' }],
-      tips: ['Read the questions first, then underline clues in the passage.'] } }),
-  T({ id: 'spelling', subject: 'english', name: 'Spelling', inSyllabus: true, year: 'Year 4',
-    blurb: 'Tricky words, rules and spotting spelling mistakes.',
-    theory: { intro: 'Good spelling comes from knowing rules and noticing odd letters.',
-      points: ['Break words into syllables: sep-a-rate.', 'Look for the part that is tricky: necessary has one collar (c) and two sleeves (s s).', 'Common rule: i before e except after c (receive).', 'Learn the Year 3/4 word list and test yourself weekly.'],
-      examples: [{ q: 'Which is right: seperate / separate?', a: 'Separate: "a rat" in sepARATe.' }],
-      tips: ['Look, say, cover, write, check.'] } }),
-  T({ id: 'creative-writing', subject: 'english', name: 'Creative writing', inSyllabus: false, year: 'Year 4+',
+  ...ENGLISH_TOPICS,
+  T({ id: 'creative-writing', subject: 'english', chapter: 'Writing', name: 'Creative writing', inSyllabus: false, year: 'Year 4+',
     blurb: 'Story and description writing (used in Essex, Kent appeals and some school papers).',
     theory: { intro: 'Creative writing tests imagination plus accuracy. Plan first, then write.',
       points: ['Plan in 3 minutes: setting, character, problem, solution.', 'Show, do not tell: write "her hands trembled" instead of "she was scared".', 'Use the five senses and a few strong adjectives and similes.', 'Vary sentence openers and lengths; check punctuation at the end.'],
@@ -147,3 +125,13 @@ export const TOPICS: Topic[] = [
 
 export const topicById = (id: string) => TOPICS.find((t) => t.id === id)
 export const topicsBySubject = (s: string) => TOPICS.filter((t) => t.subject === s)
+
+/** Split a subject's topics into chapters, keeping their order. Topics with no chapter share one unnamed group. */
+export function chaptersOf<T extends { chapter?: string }>(topics: T[]): { chapter?: string; topics: T[] }[] {
+  const out: { chapter?: string; topics: T[] }[] = []
+  for (const t of topics) {
+    const g = out.find((x) => x.chapter === t.chapter)
+    if (g) g.topics.push(t); else out.push({ chapter: t.chapter, topics: [t] })
+  }
+  return out
+}

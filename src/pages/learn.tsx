@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { questionsForTopic } from '@/data/questions'
 import { SUBJECTS, subjectById } from '@/data/subjects'
-import { topicById, topicsBySubject } from '@/data/topics'
+import { chaptersOf, topicById, topicsBySubject } from '@/data/topics'
 import { ALL_COUNTIES, subjectsFor } from '@/lib/plan'
 import { useStore } from '@/lib/store'
 
@@ -20,15 +20,20 @@ export function LearnPage() {
         {SUBJECTS.map((s) => (
           <section key={s.id}>
             <h2 className="mb-3 flex items-center gap-2 text-2xl font-black">{s.emoji} {s.name} {mine.includes(s.id) && <Badge variant="yellow">in my exam</Badge>}</h2>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {topicsBySubject(s.id).map((t) => (
-                <Link key={t.id} to={`/learn/${t.id}`}><Card className="h-full transition hover:-translate-y-0.5 hover:border-primary">
-                  <CardHeader><CardTitle>{t.name}</CardTitle></CardHeader>
-                  <CardContent><p className="mb-2 text-sm text-muted-foreground">{t.blurb}</p>
-                    <div className="flex gap-1"><Badge variant="muted">{t.year}</Badge>{!t.inSyllabus && <Badge variant="pink">extra</Badge>}<Badge variant="default">{questionsForTopic(t.id).length} questions</Badge></div></CardContent>
-                </Card></Link>
-              ))}
-            </div>
+            {chaptersOf(topicsBySubject(s.id)).map((ch) => (
+              <div key={ch.chapter ?? 'all'} className="mb-5">
+                {ch.chapter && <h3 className="mb-2 text-lg font-extrabold text-secondary">{ch.chapter} <span className="text-sm font-semibold text-muted-foreground">· {ch.topics.length} topics</span></h3>}
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {ch.topics.map((t) => (
+                    <Link key={t.id} to={`/learn/${t.id}`}><Card className="h-full transition hover:-translate-y-0.5 hover:border-primary">
+                      <CardHeader><CardTitle>{t.name}</CardTitle></CardHeader>
+                      <CardContent><p className="mb-2 text-sm text-muted-foreground">{t.blurb}</p>
+                        <div className="flex gap-1"><Badge variant="muted">{t.year}</Badge>{!t.inSyllabus && <Badge variant="pink">extra</Badge>}<Badge variant="default">{questionsForTopic(t.id).length} questions</Badge></div></CardContent>
+                    </Card></Link>
+                  ))}
+                </div>
+              </div>
+            ))}
           </section>
         ))}
       </div>
@@ -45,7 +50,7 @@ export function TopicPage() {
   return (
     <>
       <Link to="/learn" className="text-sm font-bold text-primary">← All topics</Link>
-      <PageTitle emoji={s.emoji} title={t.name} sub={`${s.name} · ${t.year}`} />
+      <PageTitle emoji={s.emoji} title={t.name} sub={`${s.name}${t.chapter ? ` · ${t.chapter}` : ''} · ${t.year}`} />
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <Card><CardContent className="pt-5 text-lg">{t.theory.intro}</CardContent></Card>

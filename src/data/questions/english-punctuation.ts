@@ -1,0 +1,55 @@
+import { mcq } from './helpers'
+
+const p = (id: string, topic: string, prompt: string, options: string[], a: number, why: string) => mcq(id, topic, 'english', prompt, options, a, why)
+
+export const PUNCTUATION = [
+  // Full stops & capital letters
+  p('en-fs-1', 'punct-sentences', 'Which sentence is punctuated correctly?', ['the cat sat on the mat.', 'The cat sat on the mat', 'The cat sat on the mat.', 'the Cat sat on the mat'], 2, 'A sentence starts with a capital letter and ends with a full stop.'),
+  p('en-fs-2', 'punct-sentences', 'Which of these is a complete sentence?', ['Running down the hill.', 'The dog ran down the hill.', 'Under the old bridge.', 'Because it was raining.'], 1, 'It has a subject (the dog) and a verb (ran) and makes complete sense. The others are fragments.'),
+  p('en-fs-3', 'punct-sentences', 'Which sentence uses capital letters correctly?', ['We saw Tom in london on monday.', 'We saw tom in London on Monday.', 'We saw Tom in London on Monday.', 'we saw Tom in London on Monday.'], 2, 'Names of people, places and days all need capital letters, and so does the first word.'),
+  p('en-fs-4', 'punct-sentences', 'Which version puts the full stop in the right place?', ['It was late. I went to bed.', 'It was late I. went to bed.', 'It. was late I went to bed.', 'It was. late I went to bed.'], 0, 'There are two complete ideas: "It was late." and "I went to bed."'),
+  p('en-fs-5', 'punct-sentences', 'How many sentences are in this text? "Mia opened the door. Nobody was there. She frowned."', ['2', '3', '4', '5'], 1, 'There are three full stops, so there are three sentences.'),
+  p('en-fs-6', 'punct-sentences', 'Which word is missing a capital letter? "Last summer, we flew to spain with my cousin."', ['summer', 'flew', 'spain', 'cousin'], 2, 'Spain is a country, a proper noun. Summer is a season, which does not need a capital.'),
+  p('en-fs-7', 'punct-sentences', 'Which one is a run-on sentence that needs a full stop in the middle?', ['I love swimming.', 'I love swimming I go every week.', 'I go every week.', 'We swim together.'], 1, '"I love swimming" and "I go every week" are two complete sentences and need a full stop between them.'),
+
+  // Commas
+  p('en-cm-1', 'punct-commas', 'Which sentence uses commas correctly in a list?', ['I packed socks, shoes, a hat and a scarf.', 'I packed, socks shoes, a hat and a scarf.', 'I packed socks shoes a hat, and a scarf.', 'I, packed socks, shoes a hat and a scarf.'], 0, 'Commas separate items in a list. The last two are joined by "and".'),
+  p('en-cm-2', 'punct-commas', 'Which sentence has the comma in the right place?', ['After lunch we, played football.', 'After lunch, we played football.', 'After, lunch we played football.', 'After lunch we played, football.'], 1, 'A comma follows an opening phrase (a fronted adverbial): After lunch, ...'),
+  p('en-cm-3', 'punct-commas', 'Where should the comma go in this sentence? "Suddenly the lights went out."', ['Suddenly the, lights went out.', 'Suddenly, the lights went out.', 'Suddenly the lights, went out.', 'Suddenly the lights went, out.'], 1, 'A comma goes after an opening word like Suddenly.'),
+  p('en-cm-4', 'punct-commas', 'Which sentence is correct?', ['Thank you Mrs Khan.', 'Thank, you Mrs Khan.', 'Thank you, Mrs Khan.', 'Thank you Mrs, Khan.'], 2, 'When you speak to someone by name, put a comma before their name.'),
+  p('en-cm-5', 'punct-commas', 'Which sentence is punctuated correctly?', ['When the bell rang the, pupils lined up.', 'When, the bell rang the pupils lined up.', 'When the bell, rang the pupils lined up.', 'When the bell rang, the pupils lined up.'], 3, 'A comma goes after an opening subordinate clause: When the bell rang, ...'),
+  p('en-cm-6', 'punct-commas', 'Which sentence uses a comma WRONGLY?', ['I like apples, pears and plums.', 'The tall, dark stranger left.', 'She sat, down on the chair.', 'Later that day, it rained.'], 2, 'You should not put a comma between a verb and the rest of its phrase: She sat down on the chair.'),
+  p('en-cm-7', 'punct-commas', 'How many commas does this sentence need? "We bought apples oranges bananas and grapes."', ['1', '2', '3', '4'], 1, 'We bought apples, oranges, bananas and grapes. Two commas separate the first three items; "and" joins the last two.'),
+  p('en-cm-8', 'punct-commas', 'Which sentence has the extra information punctuated correctly?', ['Ben my best friend, plays chess.', 'Ben, my best friend plays chess.', 'Ben, my best friend, plays chess.', 'Ben my, best friend plays chess.'], 2, 'Extra information in the middle goes between a pair of commas.'),
+
+  // Question & exclamation marks
+  p('en-eq-1', 'punct-questions', 'Which sentence should end with a question mark?', ['Please sit down', 'The film starts at six', 'What time does the film start', 'Close the door'], 2, 'It asks something, so it ends with a question mark.'),
+  p('en-eq-2', 'punct-questions', 'Which sentence is best ended with an exclamation mark?', ['The bus arrives at eight', 'She lives in Leeds', 'We had pasta for tea', 'Look out'], 3, 'Look out is a shouted warning. Use ! for strong feeling.'),
+  p('en-eq-3', 'punct-questions', 'Which sentence is punctuated correctly?', ['How are you today.', 'How are you today?', 'How are you today!', 'How are you today,'], 1, 'It is a question, so it ends with a question mark.'),
+  p('en-eq-4', 'punct-questions', 'Which is punctuated correctly?', ['What a beautiful day it is?', 'What a beautiful day it is.', 'What a beautiful day it is!', 'What a beautiful day it is,'], 2, 'An exclamation that starts with What or How ends with an exclamation mark.'),
+  p('en-eq-5', 'punct-questions', 'Which sentence is punctuated correctly?', ['I asked where the library was?', 'I asked where the library was.', 'I asked where the library was!', 'I asked, where the library was?'], 1, 'This is a reported question, so the sentence is a statement and ends with a full stop.'),
+  p('en-eq-6', 'punct-questions', 'Which mark ends this sentence correctly? "Do you know how deep the lake is"', ['.', '!', ',', '?'], 3, 'It is a direct question, so use a question mark.'),
+  p('en-eq-7', 'punct-questions', 'Which sentence is a statement and needs a full stop, not a question mark?', ['Is it raining', 'Will it rain', 'I wonder if it is raining', 'Does it rain here'], 2, '"I wonder if it is raining" is a statement. The others are questions.'),
+  p('en-eq-8', 'punct-questions', 'Which is punctuated correctly?', ['Wow what a goal!', 'Wow! What a goal!', 'Wow, what a goal?', 'Wow! what a goal.'], 1, 'Wow! is a separate exclamation, and then the next sentence starts with a capital and ends with !'),
+
+  // Apostrophes
+  p('en-ap-1', 'punct-apostrophes', 'Which is the correct way to write "do not" as one word?', ['dont', "don't", "do'nt", "d'ont"], 1, 'The apostrophe replaces the missing o: don\'t.'),
+  p('en-ap-2', 'punct-apostrophes', 'One girl owns the coat. Which is correct?', ['The girls coat was red.', "The girl's coat was red.", "The girls' coat was red.", "The girl's' coat was red."], 1, 'One owner: add \'s after girl.'),
+  p('en-ap-3', 'punct-apostrophes', 'Three boys own the ball. Which is correct?', ["the boy's ball", 'the boys ball', "the boys' ball", "the boys's ball"], 2, 'Many owners ending in s: put the apostrophe after the s.'),
+  p('en-ap-4', 'punct-apostrophes', 'Choose the correct word: "The cat licked ___ paws."', ["it's", 'its', "its'", 'it is'], 1, 'Its (no apostrophe) shows that the paws belong to the cat.'),
+  p('en-ap-5', 'punct-apostrophes', "Which sentence uses it's correctly?", ["The dog wagged it's tail.", "It's raining outside.", "Its a lovely day.", "The bird built it's nest."], 1, "It's means it is: It is raining outside."),
+  p('en-ap-6', 'punct-apostrophes', 'What is the correct contraction of "they are"?', ["theyr'e", 'their', "they're", "the're"], 2, "They are becomes they're. The apostrophe replaces the a."),
+  p('en-ap-7', 'punct-apostrophes', 'Which sentence has an apostrophe error?', ["The children's toys were everywhere.", "Dad's car is blue.", "The dog's were barking.", "She can't come today."], 2, 'More than one dog is a plain plural, which needs no apostrophe: The dogs were barking.'),
+  p('en-ap-8', 'punct-apostrophes', 'Where does the apostrophe go when the books belong to the children?', ["childrens' books", "children's books", "childrens's books", "childre'ns books"], 1, "Children is already plural without an s, so add 's: children's."),
+  p('en-ap-9', 'punct-apostrophes', 'What is the contraction of "will not"?', ["willn't", "wo'nt", "won't", "wont'"], 2, "Will not becomes won't."),
+
+  // Speech marks
+  p('en-sm-1', 'punct-speech', 'Which sentence is punctuated correctly?', ['"I\'m hungry" said Tom.', '"I\'m hungry," said Tom.', 'I\'m hungry, "said Tom."', '"I\'m hungry". said Tom.'], 1, 'The comma goes inside the speech marks, and "said Tom" is outside.'),
+  p('en-sm-2', 'punct-speech', 'Which sentence is punctuated correctly?', ['"Where are you going?" asked Mum.', '"Where are you going" asked Mum?', '"Where are you going?" Asked Mum.', 'Where are you going? "asked Mum."'], 0, 'The question mark goes inside the speech marks and "asked" starts with a small letter.'),
+  p('en-sm-3', 'punct-speech', 'Which sentence is correct?', ['Mum said, "put your coat on."', 'Mum said, "Put your coat on."', 'Mum said "Put your coat on".', 'Mum said, Put your coat on.'], 1, 'Use a comma, open the speech marks, start spoken words with a capital and put the full stop inside.'),
+  p('en-sm-4', 'punct-speech', '"I can\'t wait for the party," said Lily, and she jumped up and down. Which words belong inside the speech marks?', ["I can't wait for the party", 'said Lily', 'and she jumped up and down', 'Lily jumped up and down'], 0, 'Only the words Lily actually says go inside speech marks.'),
+  p('en-sm-5', 'punct-speech', 'When should you start a new line when writing a conversation?', ['Every time the speaker changes', 'After every sentence', 'Only at the end of the page', 'Never'], 0, 'Start a new line for each new speaker.'),
+  p('en-sm-6', 'punct-speech', 'Which sentence is punctuated correctly?', ['"Stop!" shouted the guard.', '"Stop" shouted the guard!', '"Stop!", shouted the guard.', '"Stop!" Shouted the guard.'], 0, 'The exclamation mark is inside the speech marks and there is no comma after it.'),
+  p('en-sm-7', 'punct-speech', 'Which sentence correctly splits the speech?', ['"I think" said Ravi, "that we should go."', '"I think," said Ravi, that we should go.', '"I think," said Ravi, "that we should go."', '"I think, said Ravi," that we should go.'], 2, 'Each part of the speech goes in its own speech marks, and the second part starts with a small letter.'),
+  p('en-sm-8', 'punct-speech', 'Which sentence does NOT need speech marks?', ['Dad shouted, "Dinner is ready!"', 'Dad shouted that dinner was ready.', '"Dinner is ready," shouted Dad.', 'Dad said, "Come now."'], 1, 'This is reported speech. It tells you what was said without quoting the exact words.'),
+]

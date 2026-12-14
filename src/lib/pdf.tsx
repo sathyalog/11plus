@@ -14,6 +14,9 @@ const INK: [number, number, number] = [31, 27, 58], GREY: [number, number, numbe
 const clean = (s: string) => s.replace(/[−–—]/g, '-').replace(/□/g, '[ ]').replace(/→/g, '->').replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
   .replace(/≈/g, '~').replace(/[^\x20-\x7E -ÿ]/g, '')
 
+/** like clean(), but keeps line breaks (used for reading passages) */
+const cleanLines = (s: string) => s.split('\n').map(clean).join('\n')
+
 const cache = new Map<string, string>()
 async function figPng(f: Figure): Promise<string> {
   const key = JSON.stringify(f.shapes)
@@ -96,14 +99,14 @@ async function drawQuestion(pen: Pen, q: Question, n: number, prevPassage: strin
   const optH = q.type === 'text' ? 12 : picOpts ? CELL + 10 : Math.ceil(opts.length / (longOpts ? 1 : 2)) * 6.5 + 2
   let pH = 0
   const newPassage = q.passage && q.passage !== prevPassage
-  if (newPassage) { d.setFont('helvetica', 'normal').setFontSize(10.5); pH = (d.splitTextToSize(clean(q.passage!), W - 8) as string[]).length * 5 + 8 }
+  if (newPassage) { d.setFont('helvetica', 'normal').setFontSize(10.5); pH = (d.splitTextToSize(cleanLines(q.passage!), W - 8) as string[]).length * 5 + 8 }
   pen.ensure(pH + qH + figH + optH + 8)
 
   if (newPassage) {
     const h = pH - 2
     d.setFillColor(255, 247, 214).setDrawColor(230, 200, 100).setLineWidth(0.3).roundedRect(M, pen.y, W, h, 2, 2, 'FD')
     d.setFont('helvetica', 'normal').setFontSize(10.5).setTextColor(...INK)
-    ;(d.splitTextToSize(clean(q.passage!), W - 8) as string[]).forEach((l, i) => d.text(l, M + 4, pen.y + 6 + i * 5))
+    ;(d.splitTextToSize(cleanLines(q.passage!), W - 8) as string[]).forEach((l, i) => d.text(l, M + 4, pen.y + 6 + i * 5))
     pen.y += pH + 1
   }
   d.setFont('helvetica', 'bold').setFontSize(11).setTextColor(...INK)

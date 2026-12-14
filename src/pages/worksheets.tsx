@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { QUESTIONS } from '@/data/questions'
 import { SUBJECTS } from '@/data/subjects'
-import { TOPICS } from '@/data/topics'
+import { chaptersOf, TOPICS } from '@/data/topics'
 import type { Question } from '@/data/types'
 import { useStore } from '@/lib/store'
 import { Gate } from './parent'
@@ -71,13 +71,18 @@ export default function WorksheetsPage() {
               <div key={s.id}>
                 <div className="mb-2 flex items-center justify-between gap-2"><h3 className="font-extrabold">{s.emoji} {s.name}</h3>
                   <Button size="sm" variant="outline" onClick={() => toggleSubject(s.id)}>{all ? 'Clear' : 'Select all'}</Button></div>
-                <div className="flex flex-wrap gap-2">
-                  {ts.map((t) => {
-                    const on = picked.includes(t.id); const n = QUESTIONS.filter((q) => q.topicId === t.id).length
-                    return <button key={t.id} type="button" aria-pressed={on} onClick={() => toggle(t.id)}
-                      className={`min-h-10 rounded-full border px-3 py-1.5 text-sm font-bold transition ${on ? 'border-primary bg-primary text-background' : 'border-border bg-muted hover:border-primary'}`}>{t.name} <span className="opacity-70">({n})</span></button>
-                  })}
-                </div>
+                {chaptersOf(ts).map((ch) => (
+                  <div key={ch.chapter ?? 'all'} className="mb-3">
+                    {ch.chapter && <div className="mb-1 text-sm font-extrabold text-secondary">{ch.chapter}</div>}
+                    <div className="flex flex-wrap gap-2">
+                      {ch.topics.map((t) => {
+                        const on = picked.includes(t.id); const n = QUESTIONS.filter((q) => q.topicId === t.id).length
+                        return <button key={t.id} type="button" aria-pressed={on} onClick={() => toggle(t.id)}
+                          className={`min-h-10 rounded-full border px-3 py-1.5 text-sm font-bold transition ${on ? 'border-primary bg-primary text-background' : 'border-border bg-muted hover:border-primary'}`}>{t.name} <span className="opacity-70">({n})</span></button>
+                      })}
+                    </div>
+                  </div>
+                ))}
               </div>
             )
           })}

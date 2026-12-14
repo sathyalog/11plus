@@ -37,3 +37,14 @@ Progress is per browser. Use Parents > Backup to download and restore data.
 The Worksheets page lets you pick topics and download a printable worksheet PDF plus a separate answer key PDF
 (the key needs the parent password). Both files share a set code so they stay paired:
 `Brainy11_<Topic>_<SetCode>_<date>_Worksheet.pdf` and `..._AnswerKey.pdf`. PDFs are built in the browser with jsPDF (`src/lib/pdf.tsx`).
+
+## English chapters
+
+English is split into four chapters, each with its own topics, theory page, practice questions and mock exam:
+
+- **Grammar** (`src/data/questions/english-grammar.ts`): proper and common nouns, abstract and concrete nouns, collective nouns, plurals, irregular nouns, verbs and tenses, words with similar meaning.
+- **Punctuation** (`english-punctuation.ts`): full stops and capitals, commas, question and exclamation marks, apostrophes, speech marks.
+- **Comprehension** (`english-comprehension.ts`): retrieval, inference, vocabulary in context, phrases and figurative language. Four original passages.
+- **Spelling** (`english-spelling.ts`): rules and suffixes, tricky words, homophones.
+
+Topic theory lives in `src/data/english-topics.ts`. Answer options are scrambled in a fixed order per question (`scrambleOptions`) so the right answer is not always in the same position. To add questions, append a line to the right file using the same helper and give it an existing topic id.

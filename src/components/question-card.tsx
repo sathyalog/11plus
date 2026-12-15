@@ -1,5 +1,6 @@
 import { Check, X } from 'lucide-react'
 import type { Choice, Question } from '@/data/types'
+import { SOURCES } from '@/data/sources'
 import { cn } from '@/lib/utils'
 import { FigureBox, FigureSvg } from './figure'
 import { Input } from './ui/input'
@@ -34,6 +35,16 @@ function ChoiceView({ c }: { c: Choice }) {
   return typeof c === 'string' ? <span className="text-base font-semibold">{c}</span> : <span className="rounded-lg bg-white p-0.5"><FigureSvg figure={c} size={60} /></span>
 }
 
+function Citation({ q }: { q: Question }) {
+  const list = (q.sources ?? []).map((k) => SOURCES[k]).filter(Boolean)
+  if (!list.length) return null
+  return (
+    <p className="text-[10px] leading-snug text-muted-foreground/70">
+      Source: {list.map((s, i) => <span key={s.url + i}>{i > 0 && '; '}<a href={s.url} target="_blank" rel="noreferrer" className="underline decoration-dotted hover:text-primary">{s.label}</a></span>)}
+    </p>
+  )
+}
+
 interface Props {
   q: Question
   number?: number
@@ -55,6 +66,7 @@ export function QuestionCard({ q, number, value, onChange, review, showKey }: Pr
         <p className="pt-0.5 text-lg font-bold">{q.prompt}</p>
       </div>
       <Visual q={q} />
+      <Citation q={q} />
       {q.type === 'mcq' && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {q.options!.map((c, i) => {

@@ -61,6 +61,8 @@ export interface Question {
   options?: Choice[]
   answer: string // for mcq: index as string ('0'..), for text: the accepted answer (case-insensitive)
   explanation: string
+  /** keys into SOURCES (data/sources.ts): where the facts in this question were checked */
+  sources?: string[]
 }
 
 export interface ExamDef {

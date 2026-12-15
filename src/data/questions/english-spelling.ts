@@ -33,11 +33,11 @@ export const SPELLING = [
   s('en-hm-1', 'spell-homophones', 'Choose the correct word: "The children packed ___ bags."', ['there', 'their', "they're", 'thair'], 1, 'Their shows the bags belong to the children.'),
   s('en-hm-2', 'spell-homophones', 'Choose the correct word: "I can see the lighthouse over ___."', ['their', "they're", 'there', 'thare'], 2, 'There is a place.'),
   s('en-hm-3', 'spell-homophones', 'Choose the correct word: "___ going to be late."', ['Their', 'There', "They're", 'Thare'], 2, "They're means they are: They are going to be late."),
-  s('en-hm-4', 'spell-homophones', 'Choose the correct word: "Turn ___ at the corner."', ['write', 'rite', 'wright', 'right'], 3, 'Right is the direction. Write is what you do with a pen.'),
   s('en-hm-5', 'spell-homophones', 'Choose the correct word: "She wanted to come ___."', ['to', 'two', 'too', 'tu'], 2, 'Too means also.'),
   s('en-hm-6', 'spell-homophones', 'Choose the correct word: "I do not know ___ it will rain."', ['weather', 'whether', 'wether', 'wheather'], 1, 'Whether means if. Weather is the sun, rain or wind.'),
   s('en-hm-7', 'spell-homophones', 'Choose the correct word: "Press the ___ to stop the bike."', ['break', 'brake', 'braik', 'breke'], 1, 'The brake stops the bike. A break is a rest or a snap.'),
   s('en-hm-8', 'spell-homophones', 'Choose the correct word: "The ___ in shining armour rode across the field."', ['night', 'knite', 'knight', 'nite'], 2, 'Knight, with a silent k, is a medieval soldier.'),
-  s('en-hm-9', 'spell-homophones', 'Choose the correct word: "I must ___ a coat today."', ['where', 'were', 'wear', 'ware'], 2, 'Wear means to have clothes on.'),
+  s('en-hm-4', 'spell-homophones', 'Choose the correct word: "We swam in the ___."', ['see', 'sea', 'cee', 'sie'], 1, 'The sea is salty water. See means to look.'),
+  s('en-hm-9', 'spell-homophones', 'Choose the correct word: "Please be ___ in the library."', ['quite', 'quiet', 'quiat', 'qiuet'], 1, 'Quiet means making little noise. Quite means fairly or very.'),
   s('en-hm-10', 'spell-homophones', 'Choose the correct word: "___ coat is this?"', ["Who's", 'Whose', 'Whos', 'Hoos'], 1, 'Whose asks who owns it. Who\'s means who is.'),
 ]

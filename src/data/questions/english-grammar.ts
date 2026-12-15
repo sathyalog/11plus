@@ -25,10 +25,10 @@ export const GRAMMAR = [
   // Collective nouns
   g('en-co-1', 'nouns-collective', 'Choose the correct collective noun: a ___ of sheep.', ['flock', 'pack', 'shoal', 'swarm'], 0, 'A group of sheep is a flock. A pack is wolves, a shoal is fish and a swarm is bees.'),
   g('en-co-2', 'nouns-collective', 'Choose the correct collective noun: a ___ of fish.', ['herd', 'litter', 'shoal', 'gaggle'], 2, 'A group of fish is a shoal.'),
-  g('en-co-3', 'nouns-collective', 'Choose the correct collective noun: a ___ of puppies.', ['pride', 'colony', 'troop', 'litter'], 3, 'Puppies born together are a litter.'),
+  g('en-co-3', 'nouns-collective', 'Choose the correct collective noun: a ___ of kittens.', ['pride', 'crew', 'troop', 'litter'], 3, 'Kittens born together are a litter of kittens.'),
   g('en-co-4', 'nouns-collective', 'A pride of ___', ['wolves', 'lions', 'geese', 'whales'], 1, 'A group of lions is a pride. Wolves are a pack, geese a gaggle and whales a pod.'),
-  g('en-co-5', 'nouns-collective', 'Choose the correct collective noun: a ___ of bees.', ['flock', 'herd', 'pack', 'swarm'], 3, 'A swarm of bees.'),
-  g('en-co-6', 'nouns-collective', 'Choose the correct collective noun: a ___ of grapes.', ['bunch', 'pack', 'team', 'shoal'], 0, 'Grapes grow in a bunch.'),
+  g('en-co-5', 'nouns-collective', 'Choose the correct collective noun: a ___ of wasps.', ['flock', 'herd', 'pack', 'swarm'], 3, 'A swarm of wasps. (Swarm is also used for flies, insects and rats.)'),
+  g('en-co-6', 'nouns-collective', 'Choose the correct collective noun: a ___ of flowers.', ['bouquet', 'pack', 'team', 'shoal'], 0, 'A bouquet of flowers. (Flowers are also called a bunch, but there is no "bunch" among these choices.)'),
   g('en-co-7', 'nouns-collective', 'Choose the correct collective noun: a ___ of geese.', ['troop', 'gaggle', 'crew', 'set'], 1, 'A gaggle of geese.'),
   g('en-co-8', 'nouns-collective', 'Which collective noun is correct for cattle or elephants?', ['pack', 'herd', 'litter', 'swarm'], 1, 'Cattle and elephants form a herd.'),
 
@@ -69,10 +69,10 @@ export const GRAMMAR = [
   g('en-sy-1', 'synonyms', 'Which word is closest in meaning to ENORMOUS? "The enormous whale swam past the boat."', ['tiny', 'gigantic', 'friendly', 'noisy'], 1, 'Gigantic means extremely large. So does enormous.'),
   g('en-sy-2', 'synonyms', 'Which word is closest in meaning to RELUCTANT? "He was reluctant to jump into the cold lake."', ['eager', 'brave', 'unwilling', 'tired'], 2, 'Reluctant means not wanting to do something. Unwilling is the closest.'),
   g('en-sy-3', 'synonyms', 'Which word is closest in meaning to FRAGILE? "Be careful with the fragile vase."', ['heavy', 'delicate', 'colourful', 'expensive'], 1, 'Fragile means easily broken. Delicate is the closest.'),
-  g('en-sy-4', 'synonyms', 'Which word is closest in meaning to HESITATE? "Do not hesitate to ask for help."', ['run', 'shout', 'laugh', 'pause'], 3, 'To hesitate means to pause before doing something.'),
-  g('en-sy-5', 'synonyms', 'Which word is closest in meaning to FURIOUS?', ['very angry', 'slightly cross', 'very sad', 'quite tired'], 0, 'Furious means extremely angry.'),
+  g('en-sy-4', 'synonyms', 'Choose the best word for extremely cold weather: "The weather was ___."', ['chilly', 'freezing', 'cool', 'mild'], 1, 'Freezing is the best choice when the weather is extremely cold. Chilly, cool and mild are all less cold.'),
+  g('en-sy-5', 'synonyms', 'Choose the best word: "Be quiet," she ___ so nobody else could hear.', ['shouted', 'whispered', 'yelled', 'cheered'], 1, 'The context says nobody else could hear, so whispered is the best fit. Shouted and yelled mean the opposite.'),
   g('en-sy-6', 'synonyms', 'Which word is closest in meaning to CONCEAL? "The thief tried to conceal the jewels."', ['count', 'hide', 'steal', 'polish'], 1, 'Conceal means to hide.'),
-  g('en-sy-7', 'synonyms', 'Which word is closest in meaning to GENUINE? "It was a genuine diamond."', ['real', 'tiny', 'false', 'old'], 0, 'Genuine means real.'),
-  g('en-sy-8', 'synonyms', 'Which word is closest in meaning to ABANDON? "They had to abandon the sinking ship."', ['repair', 'paint', 'desert', 'follow'], 2, 'To abandon is to leave behind. Desert is the closest meaning.'),
+  g('en-sy-7', 'synonyms', 'Which word is a synonym of SMART?', ['clever', 'slow', 'messy', 'loud'], 0, 'Smart and clever mean much the same thing.'),
+  g('en-sy-8', 'synonyms', 'Which phrase is closest in meaning to ABANDON? "They had to abandon the sinking ship."', ['repair', 'paint', 'leave behind', 'follow'], 2, 'To abandon a thing or place is to leave it, especially because it is impossible or dangerous to stay.'),
   g('en-sy-9', 'synonyms', 'Which word is NOT a synonym of "big"?', ['large', 'huge', 'tiny', 'vast'], 2, 'Tiny means very small, which is the opposite (an antonym).'),
 ]

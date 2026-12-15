@@ -1,0 +1,53 @@
+/** Where the English facts were checked. Questions carry one or more of these keys in `sources`. All checked December 2026. */
+export interface Source { label: string; url: string }
+
+export const SOURCES: Record<string, Source> = {
+  'bbc-noun': { label: 'BBC Bitesize: What is a noun? (KS2)', url: 'https://www.bbc.co.uk/bitesize/articles/zp9hqyc' },
+  'bbc-noun2': { label: 'BBC Bitesize: What is a noun? (KS2)', url: 'https://www.bbc.co.uk/bitesize/articles/znddqhv' },
+  'bbc-verbs': { label: 'BBC Bitesize: What is a verb? (KS2)', url: 'https://www.bbc.co.uk/bitesize/articles/z34tjfr' },
+  'bbc-synonyms': { label: 'BBC Bitesize: Synonyms and antonyms (KS2)', url: 'https://www.bbc.co.uk/bitesize/topics/zxtm8p3/articles/zrhgnk7' },
+  'bbc-capitals': { label: 'BBC Bitesize: Capital letters', url: 'https://www.bbc.co.uk/bitesize/topics/z7gb7v4/articles/zgvvh4j' },
+  'bbc-question': { label: 'BBC Bitesize: Question marks', url: 'https://www.bbc.co.uk/bitesize/topics/z7gb7v4/articles/zcm3qhv' },
+  'bbc-exclaim': { label: 'BBC Bitesize: Exclamation marks', url: 'https://www.bbc.co.uk/bitesize/topics/z7gb7v4/articles/z3dcmsg' },
+  'bbc-commas': { label: 'BBC Bitesize: How to use commas', url: 'https://www.bbc.co.uk/bitesize/articles/zc773k7' },
+  'bbc-fronted': { label: 'BBC Bitesize: Fronted adverbials (KS2)', url: 'https://www.bbc.co.uk/bitesize/articles/zp937p3' },
+  'bbc-possessive': { label: 'BBC Bitesize: Possessive apostrophes (KS2)', url: 'https://www.bbc.co.uk/bitesize/articles/zx9ydxs' },
+  'bbc-contractions': { label: 'BBC Bitesize: Apostrophes for contractions (KS2)', url: 'https://www.bbc.co.uk/bitesize/articles/zdsthbk' },
+  'bbc-speech': { label: 'BBC Bitesize: How to use inverted commas (KS2)', url: 'https://www.bbc.co.uk/bitesize/articles/ztcp97h' },
+  'bbc-comprehension': { label: 'BBC Bitesize: Approaching comprehension questions', url: 'https://www.bbc.co.uk/bitesize/articles/zrcy6rd' },
+  'bbc-simile': { label: 'BBC Bitesize: Similes and metaphors (KS2)', url: 'https://www.bbc.co.uk/bitesize/articles/z9tkxfr' },
+  'bbc-spelling': { label: 'BBC Bitesize: How to improve your spelling', url: 'https://www.bbc.co.uk/bitesize/topics/zxtm8p3/articles/zc7smbk' },
+  'gov-spelling': { label: 'GOV.UK National Curriculum: English Appendix 1, Spelling', url: 'https://assets.publishing.service.gov.uk/media/5a7ccc06ed915d63cc65ce61/English_Appendix_1_-_Spelling.pdf' },
+  'gov-grammar': { label: 'GOV.UK National Curriculum: English Appendix 2, Grammar and punctuation', url: 'https://assets.publishing.service.gov.uk/media/5a7d913aed915d3fb959486f/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf' },
+  'owl-y34': { label: 'Oxford Owl: Year 3 and 4 spelling word list', url: 'https://www.oxfordowl.co.uk/contents/28312/' },
+  'camb-grammar': { label: 'Cambridge Dictionary: English Grammar Today (countable and uncountable nouns)', url: 'https://dictionary.cambridge.org/grammar/british-grammar/' },
+  'gm-collective': { label: 'Grammar Monster: List of collective nouns', url: 'https://www.grammar-monster.com/lists/list_of_collective_nouns.htm' },
+  'old-reluctant': { label: 'Oxford Learner\'s Dictionaries: reluctant', url: 'https://www.oxfordlearnersdictionaries.com/definition/english/reluctant' },
+  'old-fragile': { label: 'Oxford Learner\'s Dictionaries: fragile', url: 'https://www.oxfordlearnersdictionaries.com/definition/english/fragile' },
+  'old-conceal': { label: 'Oxford Learner\'s Dictionaries: conceal', url: 'https://www.oxfordlearnersdictionaries.com/definition/english/conceal' },
+  'old-abandon': { label: 'Oxford Learner\'s Dictionaries: abandon', url: 'https://www.oxfordlearnersdictionaries.com/definition/english/abandon_1' },
+  'own-passage': { label: 'Reading passage written for this app (skills as taught by BBC Bitesize)', url: 'https://www.bbc.co.uk/bitesize/articles/zrcy6rd' },
+}
+
+/** Default citations by topic. A question can list its own `sources` instead when it relies on something more specific. */
+export const TOPIC_SOURCES: Record<string, string[]> = {
+  'nouns-proper-common': ['bbc-noun', 'bbc-capitals'],
+  'nouns-abstract-concrete': ['bbc-noun'],
+  'nouns-collective': ['gm-collective', 'bbc-noun'],
+  plurals: ['bbc-noun', 'gov-spelling'],
+  'nouns-irregular': ['bbc-noun'],
+  verbs: ['bbc-verbs'],
+  synonyms: ['bbc-synonyms'],
+  'punct-sentences': ['bbc-capitals', 'gov-grammar'],
+  'punct-commas': ['bbc-commas', 'bbc-fronted'],
+  'punct-questions': ['bbc-question', 'bbc-exclaim'],
+  'punct-apostrophes': ['bbc-possessive', 'bbc-contractions'],
+  'punct-speech': ['bbc-speech', 'gov-grammar'],
+  'comp-retrieval': ['bbc-comprehension', 'own-passage'],
+  'comp-inference': ['bbc-comprehension', 'own-passage'],
+  'comp-vocabulary': ['bbc-comprehension', 'own-passage'],
+  'comp-phrases': ['bbc-simile', 'own-passage'],
+  'spell-rules': ['gov-spelling', 'bbc-spelling'],
+  'spell-tricky': ['owl-y34', 'gov-spelling'],
+  'spell-homophones': ['gov-spelling'],
+}

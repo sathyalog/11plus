@@ -1,6 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { FigureSvg } from '@/components/figure'
+import { SOURCES } from '@/data/sources'
 import { topicById } from '@/data/topics'
 import type { Choice, Figure, Question } from '@/data/types'
 import { correctAnswerText } from './marking'
@@ -188,12 +189,16 @@ export async function answerKeyPdf(questions: Question[], opts: SheetOptions): P
   questions.forEach((q, i) => {
     doc.setFont('helvetica', 'normal').setFontSize(10)
     const exp = doc.splitTextToSize(clean(q.explanation), W - 10) as string[]
-    pen.ensure(7 + exp.length * 4.8 + 6)
+    const src = (q.sources ?? []).map((k) => SOURCES[k]?.label).filter(Boolean).join('; ')
+    const srcLines = src ? (doc.setFontSize(6.5).splitTextToSize(clean(`Source: ${src}`), W - 10) as string[]) : []
+    pen.ensure(7 + exp.length * 4.8 + srcLines.length * 3 + 6)
     doc.setFont('helvetica', 'bold').setFontSize(10.5).setTextColor(...INK).text(clean(`${i + 1}.  ${correctAnswerText(q)}`), M, pen.y + 5)
     doc.setFont('helvetica', 'normal').setFontSize(8.5).setTextColor(...GREY).text(clean(topicById(q.topicId)?.name ?? ''), PAGE_W - M, pen.y + 5, { align: 'right' })
     doc.setFont('helvetica', 'normal').setFontSize(10).setTextColor(...INK)
     exp.forEach((l, k) => doc.text(l, M + 8, pen.y + 10.5 + k * 4.8))
-    pen.y += 8 + exp.length * 4.8 + 3
+    doc.setFont('helvetica', 'normal').setFontSize(6.5).setTextColor(...GREY)
+    srcLines.forEach((l, k) => doc.text(l, M + 8, pen.y + 10.5 + exp.length * 4.8 + 1.5 + k * 3))
+    pen.y += 8 + exp.length * 4.8 + srcLines.length * 3 + 3
   })
   addFooters(doc, 'Brainy 11+ answer key (parents only)')
   return doc

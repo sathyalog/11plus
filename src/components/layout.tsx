@@ -1,10 +1,12 @@
 import type { LucideIcon } from 'lucide-react'
-import { BookOpen, CalendarCheck, ChevronDown, Compass, GraduationCap, Home, Info, LogOut, MapPin, Menu, PenLine, Printer, Rocket, ShieldCheck, Timer, X } from 'lucide-react'
+import { BookA, BookOpen, CalendarCheck, ChevronDown, Compass, GraduationCap, Home, Info, LogOut, MapPin, Menu, PenLine, Printer, Rocket, Search, SpellCheck, ShieldCheck, Timer, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useStore } from '@/lib/store'
 import { cn } from '@/lib/utils'
+import { DictionaryDialog } from './dictionary'
+import { TopicSearch } from './topic-search'
 import { Button } from './ui/button'
 
 interface Item { to: string; label: string; icon: LucideIcon; end?: boolean }
@@ -21,6 +23,7 @@ const NAV: Entry[] = [
     { to: '/plan', label: 'Mission plan', icon: CalendarCheck },
     { to: '/learn', label: 'Learn', icon: BookOpen },
     { to: '/practice', label: 'Practise', icon: PenLine },
+    { to: '/spellings', label: 'Spellings', icon: SpellCheck },
     { to: '/worksheets', label: 'Worksheets', icon: Printer },
   ] },
   { to: '/exams', label: 'Exams', icon: Timer },
@@ -64,6 +67,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const { me, logout } = useStore()
   const nav = useNavigate()
   const [menu, setMenu] = useState(false)
+  const [panel, setPanel] = useState<'search' | 'dict' | null>(null)
   return (
     <div className="min-h-screen">
       <header className="no-print sticky top-0 z-20 border-b-2 border-border bg-background/90 backdrop-blur">
@@ -77,6 +81,8 @@ export function Layout({ children }: { children: ReactNode }) {
               : <NavLink key={e.to} to={e.to} end={e.end} className={linkCls}><e.icon className="h-4 w-4" />{e.label}</NavLink>)}
           </nav>
           <div className="ml-auto flex items-center gap-2">
+            <Button variant="ghost" size="icon" aria-label="Search topics" title="Search topics" onClick={() => setPanel('search')}><Search className="h-5 w-5" /></Button>
+            <Button variant="ghost" size="icon" aria-label="Dictionary" title="Dictionary" onClick={() => setPanel('dict')}><BookA className="h-5 w-5" /></Button>
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-2xl">{me?.avatar}</span>
             <span className="hidden font-bold sm:block">{me?.name}</span>
             <Button variant="ghost" size="icon" aria-label="Log out" onClick={() => { logout(); nav('/login') }}><LogOut className="h-5 w-5" /></Button>
@@ -100,6 +106,8 @@ export function Layout({ children }: { children: ReactNode }) {
           </nav>
         )}
       </header>
+      {panel === 'search' && <TopicSearch onClose={() => setPanel(null)} />}
+      {panel === 'dict' && <DictionaryDialog onClose={() => setPanel(null)} />}
       <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
     </div>
   )

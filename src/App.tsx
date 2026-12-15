@@ -11,25 +11,31 @@ import LoginPage from './pages/login'
 import Onboarding from './pages/onboarding'
 import ParentPage from './pages/parent'
 import WorksheetsPage from './pages/worksheets'
+import { SpellingRun, SpellingsPage } from './pages/spellings'
 import { PracticePage, PracticeRun } from './pages/practice'
 import PlanPage from './pages/plan'
 import { SchoolDetail, SchoolsPage } from './pages/schools'
 
+function Loading() {
+  return <div className="flex min-h-screen items-center justify-center text-xl font-bold text-muted-foreground">🛰️ Loading…</div>
+}
+
 function Protected({ children }: { children: React.ReactNode }) {
-  const { me } = useStore()
+  const { me, ready } = useStore()
+  if (!ready) return <Loading />
   if (!me) return <Navigate to="/login" replace />
   if (!me.onboarded) return <Navigate to="/welcome" replace />
   return <Layout>{children}</Layout>
 }
 
 export default function App() {
-  const { me } = useStore()
+  const { me, ready } = useStore()
   const { pathname } = useLocation()
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/welcome" element={me ? <Onboarding /> : <Navigate to="/login" replace />} />
+      <Route path="/welcome" element={!ready ? <Loading /> : me ? <Onboarding /> : <Navigate to="/login" replace />} />
       <Route path="/" element={<Protected><HomePage /></Protected>} />
       <Route path="/about" element={<Protected><AboutPage /></Protected>} />
       <Route path="/counties" element={<Protected><CountiesPage /></Protected>} />
@@ -41,6 +47,8 @@ export default function App() {
       <Route path="/learn/:topicId" element={<Protected><TopicPage /></Protected>} />
       <Route path="/practice" element={<Protected><PracticePage /></Protected>} />
       <Route path="/practice/:topicId" element={<Protected><PracticeRun /></Protected>} />
+      <Route path="/spellings" element={<Protected><SpellingsPage /></Protected>} />
+      <Route path="/spellings/:year/:level" element={<Protected><SpellingRun /></Protected>} />
       <Route path="/worksheets" element={<Protected><WorksheetsPage /></Protected>} />
       <Route path="/exams" element={<Protected><ExamsPage /></Protected>} />
       <Route path="/exams/:examId" element={<Protected><ExamRun /></Protected>} />

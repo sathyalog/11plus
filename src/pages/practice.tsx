@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { questionsForTopic } from '@/data/questions'
 import { SUBJECTS } from '@/data/subjects'
 import { chaptersOf, topicById, topicsBySubject } from '@/data/topics'
+import { isCorrect, correctAnswerText } from '@/lib/marking'
 import { useStore } from '@/lib/store'
 
 export function PracticePage() {
@@ -53,6 +54,7 @@ export function PracticeRun() {
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [started] = useState(() => Date.now())
   const [saved, setSaved] = useState(false)
+  const [checked, setChecked] = useState<Set<string>>(new Set())
   if (!t) return <p>Topic not found.</p>
 
   function submit() {
@@ -60,6 +62,13 @@ export function PracticeRun() {
     setSaved(true)
   }
   const answered = qs.filter((q) => answers[q.id]).length
+  const check = (id: string) => setChecked((c) => new Set(c).add(id))
+  const markedRight = qs.filter((q) => checked.has(q.id) && isCorrect(q, answers[q.id])).length
+  /** multiple choice is marked the moment a child picks an answer, and then it is locked */
+  const pickAnswer = (q: (typeof qs)[number], v: string) => {
+    setAnswers((a) => ({ ...a, [q.id]: v }))
+    if (q.type === 'mcq') check(q.id)
+  }
 
   return (
     <>
@@ -70,7 +79,23 @@ export function PracticeRun() {
         <Button variant="outline" onClick={() => window.print()}><Printer className="h-4 w-4" /> Print worksheet</Button>
       </div>
       <div className="space-y-5">
-        {qs.map((q, i) => <Card key={q.id}><CardContent className="pt-5"><QuestionCard q={q} number={i + 1} value={answers[q.id] ?? ''} onChange={saved ? undefined : (v) => setAnswers((a) => ({ ...a, [q.id]: v }))} /></CardContent></Card>)}
+        {checked.size > 0 && <p className="no-print rounded-xl bg-primary/10 p-3 text-center font-extrabold">Score so far: {markedRight} right out of {checked.size} checked</p>}
+        {qs.map((q, i) => {
+          const isChecked = checked.has(q.id)
+          const ok = isChecked && isCorrect(q, answers[q.id])
+          return (
+            <Card key={q.id}><CardContent className="space-y-3 pt-5">
+              <QuestionCard q={q} number={i + 1} value={answers[q.id] ?? ''} review={isChecked} onChange={saved || isChecked ? undefined : (v) => pickAnswer(q, v)} />
+              {q.type === 'text' && !isChecked && !saved && <Button size="sm" onClick={() => check(q.id)} disabled={!answers[q.id]?.trim()}>Check my answer</Button>}
+              {isChecked && (
+                <div className={`rounded-xl border-2 p-3 ${ok ? 'border-success bg-success/10' : 'border-danger bg-danger/10'}`}>
+                  <p className="font-extrabold">{ok ? '✅ Correct! Well done!' : '❌ Not quite.'}{!ok && <span> The right answer is: {correctAnswerText(q)}</span>}</p>
+                  <p className="mt-1 text-sm"><b>Why:</b> {q.explanation}</p>
+                </div>
+              )}
+            </CardContent></Card>
+          )
+        })}
       </div>
       <div className="no-print mt-6">
         {saved ? (

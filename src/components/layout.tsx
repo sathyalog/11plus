@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
-import { BookA, BookOpen, CalendarCheck, ChevronDown, Compass, GraduationCap, Home, Info, LogOut, MapPin, Menu, PenLine, Printer, Rocket, Search, SpellCheck, ShieldCheck, Timer, X } from 'lucide-react'
+import { BookA, BookOpen, CalendarCheck, ChevronDown, Compass, GraduationCap, Home, Info, LogOut, MapPin, Menu, HelpCircle, MessageSquareText, PenLine, Target, TrendingUp, Printer, Rocket, Search, SpellCheck, ShieldCheck, Timer, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
@@ -15,6 +15,7 @@ type Entry = Item | { group: string; icon: LucideIcon; items: Item[] }
 const NAV: Entry[] = [
   { to: '/', label: 'Home', icon: Home, end: true },
   { group: 'Explore 11+', icon: Compass, items: [
+    { to: '/guide', label: 'How to use', icon: HelpCircle },
     { to: '/about', label: 'About 11+', icon: Info },
     { to: '/counties', label: 'Counties', icon: MapPin },
     { to: '/schools', label: 'Schools', icon: GraduationCap },
@@ -24,6 +25,9 @@ const NAV: Entry[] = [
     { to: '/learn', label: 'Learn', icon: BookOpen },
     { to: '/practice', label: 'Practise', icon: PenLine },
     { to: '/spellings', label: 'Spellings', icon: SpellCheck },
+    { to: '/vocabulary', label: 'Vocabulary', icon: MessageSquareText },
+    { to: '/mistakes', label: 'My mistakes', icon: Target },
+    { to: '/progress', label: 'My progress', icon: TrendingUp },
     { to: '/worksheets', label: 'Worksheets', icon: Printer },
   ] },
   { to: '/exams', label: 'Exams', icon: Timer },

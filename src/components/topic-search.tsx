@@ -11,6 +11,10 @@ type Searchable = Hit & { hay: string }
 
 const PAGES: Hit[] = [
   { key: 'p-spell', label: 'Spellings', sub: 'Year 4, 5 and 6 spelling practice', to: '/spellings' },
+  { key: 'p-vocab', label: 'Vocabulary', sub: 'New words, meanings, synonyms and quizzes', to: '/vocabulary' },
+  { key: 'p-mist', label: 'My mistakes', sub: 'Questions to try again', to: '/mistakes' },
+  { key: 'p-prog', label: 'My progress', sub: 'Strong and weak topics', to: '/progress' },
+  { key: 'p-guide', label: 'How to use', sub: 'Guide and preparation plan', to: '/guide' },
   { key: 'p-exams', label: 'Exams', sub: 'Timed practice papers', to: '/exams' },
   { key: 'p-ws', label: 'Worksheets', sub: 'Printable sheets', to: '/worksheets' },
   { key: 'p-plan', label: 'Mission plan', sub: 'Your weekly study plan', to: '/plan' },

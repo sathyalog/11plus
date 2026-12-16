@@ -12,7 +12,10 @@ import Onboarding from './pages/onboarding'
 import ParentPage from './pages/parent'
 import WorksheetsPage from './pages/worksheets'
 import { SpellingRun, SpellingsPage } from './pages/spellings'
-import { PracticePage, PracticeRun } from './pages/practice'
+import { VocabularyPage, VocabularySetPage } from './pages/vocabulary'
+import GuidePage from './pages/guide'
+import { MistakesPage, ProgressPage } from './pages/insights'
+import { MistakesRun, PracticePage, PracticeRun } from './pages/practice'
 import PlanPage from './pages/plan'
 import { SchoolDetail, SchoolsPage } from './pages/schools'
 
@@ -49,6 +52,12 @@ export default function App() {
       <Route path="/practice/:topicId" element={<Protected><PracticeRun /></Protected>} />
       <Route path="/spellings" element={<Protected><SpellingsPage /></Protected>} />
       <Route path="/spellings/:year/:level" element={<Protected><SpellingRun /></Protected>} />
+      <Route path="/vocabulary" element={<Protected><VocabularyPage /></Protected>} />
+      <Route path="/vocabulary/:setId" element={<Protected><VocabularySetPage /></Protected>} />
+      <Route path="/mistakes" element={<Protected><MistakesPage /></Protected>} />
+      <Route path="/mistakes/practise" element={<Protected><MistakesRun /></Protected>} />
+      <Route path="/progress" element={<Protected><ProgressPage /></Protected>} />
+      <Route path="/guide" element={<Protected><GuidePage /></Protected>} />
       <Route path="/worksheets" element={<Protected><WorksheetsPage /></Protected>} />
       <Route path="/exams" element={<Protected><ExamsPage /></Protected>} />
       <Route path="/exams/:examId" element={<Protected><ExamRun /></Protected>} />

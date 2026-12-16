@@ -1,6 +1,8 @@
 import { Printer } from 'lucide-react'
 import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import type { Question } from '@/data/types'
+import { mistakesFor, smartPick } from '@/lib/insights'
 import { PageTitle } from '@/components/layout'
 import { QuestionCard } from '@/components/question-card'
 import { Badge } from '@/components/ui/badge'
@@ -17,7 +19,7 @@ export function PracticePage() {
   const done = new Set(state.attempts.filter((a) => a.profileId === me?.id && a.kind === 'practice').map((a) => a.refId))
   return (
     <>
-      <PageTitle emoji="✏️" title="Practice" sub="Answer questions at your own pace. A parent checks them using the answer key." />
+      <PageTitle emoji="✏️" title="Practice" sub="Smart 10 picks ten questions for you: ones you got wrong first, then ones you have not tried. All shows every question in the topic." />
       <div className="space-y-8">
         {SUBJECTS.map((s) => (
           <section key={s.id}>
@@ -29,9 +31,9 @@ export function PracticePage() {
                   {ch.topics.map((t) => {
                     const n = questionsForTopic(t.id).length
                     return (
-                      <Card key={t.id} className={n === 0 ? 'opacity-60' : ''}><CardHeader><CardTitle>{t.name}</CardTitle></CardHeader><CardContent className="flex items-center justify-between gap-2">
+                      <Card key={t.id} className={n === 0 ? 'opacity-60' : ''}><CardHeader><CardTitle>{t.name}</CardTitle></CardHeader><CardContent className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex gap-1"><Badge variant="muted">{n} questions</Badge>{done.has(t.id) && <Badge variant="success">done</Badge>}</div>
-                        {n > 0 ? <Button asChild size="sm"><Link to={`/practice/${t.id}`}>Start</Link></Button> : <span className="text-sm text-muted-foreground">coming soon</span>}
+                        {n > 0 ? <div className="flex gap-1"><Button asChild size="sm"><Link to={`/practice/${t.id}?smart=1`}>Smart 10</Link></Button><Button asChild size="sm" variant="outline"><Link to={`/practice/${t.id}`}>All</Link></Button></div> : <span className="text-sm text-muted-foreground">coming soon</span>}
                       </CardContent></Card>
                     )
                   })}
@@ -46,19 +48,36 @@ export function PracticePage() {
 }
 
 export function PracticeRun() {
-  const { topicId } = useParams()
-  const t = topicById(topicId ?? '')
-  const qs = questionsForTopic(topicId ?? '')
+  const { topicId = '' } = useParams()
+  const [params] = useSearchParams()
+  const { key } = useLocation()
+  const { state, me } = useStore()
+  const smart = params.has('smart')
+  const t = topicById(topicId)
+  if (!t || !me) return <p>Topic not found.</p>
+  return <Runner key={key} title={t.name} sub={smart ? 'Smart 10' : 'Practice'} refId={t.id} learn={t.id} pick={() => (smart ? smartPick(t.id, state.attempts, me.id) : questionsForTopic(t.id))} />
+}
+
+export function MistakesRun() {
+  const { key } = useLocation()
+  const { state, me } = useStore()
+  if (!me) return null
+  return <Runner key={key} title="Fix my mistakes" sub="These are questions you got wrong before" refId="mistakes" pick={() => mistakesFor(state.attempts, me.id).slice(0, 20).map((m) => m.q)} />
+}
+
+function Runner({ title, sub, refId, learn, pick }: { title: string; sub: string; refId: string; learn?: string; pick: () => Question[] }) {
+  // chosen once when the round opens, so saving the answers does not swap the questions underneath the child
+  const [qs] = useState(pick)
   const { addAttempt } = useStore()
   const nav = useNavigate()
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [started] = useState(() => Date.now())
   const [saved, setSaved] = useState(false)
   const [checked, setChecked] = useState<Set<string>>(new Set())
-  if (!t) return <p>Topic not found.</p>
+  if (qs.length === 0) return <p>No questions to practise here right now. <Link className="font-bold text-primary" to="/practice">Back to practice</Link></p>
 
   function submit() {
-    addAttempt({ kind: 'practice', refId: t!.id, title: `Practice: ${t!.name}`, startedAt: new Date(started).toISOString(), finishedAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 1000), answers, questionIds: qs.map((q) => q.id) })
+    addAttempt({ kind: 'practice', refId, title: `Practice: ${title}`, startedAt: new Date(started).toISOString(), finishedAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 1000), answers, questionIds: qs.map((q) => q.id) })
     setSaved(true)
   }
   const answered = qs.filter((q) => answers[q.id]).length
@@ -73,9 +92,9 @@ export function PracticeRun() {
   return (
     <>
       <Link to="/practice" className="no-print text-sm font-bold text-primary">← All practice</Link>
-      <PageTitle emoji="✏️" title={t.name} sub="Practice" />
+      <PageTitle emoji="✏️" title={title} sub={sub} />
       <div className="no-print mb-4 flex flex-wrap gap-3">
-        <Button asChild variant="outline"><Link to={`/learn/${t.id}`}>Need the theory?</Link></Button>
+        {learn && <Button asChild variant="outline"><Link to={`/learn/${learn}`}>Need the theory?</Link></Button>}
         <Button variant="outline" onClick={() => window.print()}><Printer className="h-4 w-4" /> Print worksheet</Button>
       </div>
       <div className="space-y-5">

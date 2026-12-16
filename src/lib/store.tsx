@@ -13,6 +13,8 @@ export interface Profile {
   spellMiss: string[]
   /** the most recent spelling rounds */
   spellRuns: SpellRun[]
+  /** best quiz score (out of 15) for each vocabulary set, keyed by set number */
+  vocab: Record<string, number>
 }
 export interface SpellRun { at: string; year: number; level: string; score: number; total: number }
 export interface Attempt {
@@ -53,6 +55,7 @@ interface Ctx {
   saveWord: (word: string) => void
   forgetWord: (word: string) => void
   recordSpelling: (run: SpellRun, missed: string[], gotRight: string[]) => void
+  recordVocab: (setId: number, score: number) => void
   exportData: () => string
   importData: (json: string) => boolean
 }
@@ -79,7 +82,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const profile: Profile = {
       id: user.$id, name: user.name, avatar: user.prefs?.avatar ?? '', pinHash: '',
       yearGroup: rp.yearGroup ?? 4, gender: rp.gender ?? 'any', countyId: rp.countyId ?? null, onboarded: rp.onboarded ?? false,
-      words: rp.words ?? [], spellMiss: rp.spellMiss ?? [], spellRuns: rp.spellRuns ?? [],
+      words: rp.words ?? [], spellMiss: rp.spellMiss ?? [], spellRuns: rp.spellRuns ?? [], vocab: rp.vocab ?? {},
     }
     // attempts made on this device that Appwrite does not have yet (for example while offline) are uploaded now
     const remoteIds = new Set(remote.attempts.map((a) => a.id))
@@ -132,10 +135,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!me || syncedFor.current !== me.id) return
     const t = setTimeout(() => {
-      void saveProfile(me.id, { yearGroup: me.yearGroup, gender: me.gender, countyId: me.countyId, onboarded: me.onboarded, plan, words: me.words, spellMiss: me.spellMiss, spellRuns: me.spellRuns }).catch(() => undefined)
+      void saveProfile(me.id, { yearGroup: me.yearGroup, gender: me.gender, countyId: me.countyId, onboarded: me.onboarded, plan, words: me.words, spellMiss: me.spellMiss, spellRuns: me.spellRuns, vocab: me.vocab }).catch(() => undefined)
     }, 600)
     return () => clearTimeout(t)
-  }, [me?.id, me?.yearGroup, me?.gender, me?.countyId, me?.onboarded, plan, me?.words, me?.spellMiss, me?.spellRuns]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [me?.id, me?.yearGroup, me?.gender, me?.countyId, me?.onboarded, plan, me?.words, me?.spellMiss, me?.spellRuns, me?.vocab]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const setParentPassword = useCallback(async (pw: string) => {
     const salt = uid()
@@ -188,6 +191,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     } : p)) }))
   }, [meId])
 
+  const recordVocab = useCallback((setId: number, score: number) => {
+    setState((s) => ({ ...s, profiles: s.profiles.map((p) => (p.id === meId ? { ...p, vocab: { ...p.vocab, [setId]: Math.max(score, p.vocab?.[setId] ?? 0) } } : p)) }))
+  }, [meId])
+
   const exportData = useCallback(() => JSON.stringify(state, null, 2), [state])
   const importData = useCallback((json: string) => {
     try { const d = JSON.parse(json); if (!Array.isArray(d.profiles)) return false; setState({ ...EMPTY, ...d }); return true } catch { return false }
@@ -195,8 +202,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(() => ({
     state, me, ready, parentUnlocked, login, setAvatar, logout, updateProfile, setParentPassword, unlockParent,
-    lockParent: () => setParentUnlocked(false), savePlan, toggleDone, addAttempt, saveWord, forgetWord, recordSpelling, exportData, importData,
-  }), [state, me, ready, parentUnlocked, login, setAvatar, logout, updateProfile, setParentPassword, unlockParent, savePlan, toggleDone, addAttempt, saveWord, forgetWord, recordSpelling, exportData, importData])
+    lockParent: () => setParentUnlocked(false), savePlan, toggleDone, addAttempt, saveWord, forgetWord, recordSpelling, recordVocab, exportData, importData,
+  }), [state, me, ready, parentUnlocked, login, setAvatar, logout, updateProfile, setParentPassword, unlockParent, savePlan, toggleDone, addAttempt, saveWord, forgetWord, recordSpelling, recordVocab, exportData, importData])
 
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>
 }

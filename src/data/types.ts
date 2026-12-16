@@ -92,4 +92,6 @@ export interface County {
   examMonth: string
   tips: string[]
   schools: School[]
+  /** Council or school pages the guide was checked against (December 2026). */
+  sources?: { label: string; url: string }[]
 }

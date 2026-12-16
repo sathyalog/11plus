@@ -59,4 +59,11 @@ export const EXAMS: ExamDef[] = [
   { id: 'sutton-style', title: 'Sutton SET style (English + Maths)', description: 'English and Maths together, like the Sutton Stage 1 papers.', subject: 'mixed', minutes: 30, questionIds: [...englishMix(20), ...mathsMix(24)] },
   { id: 'all-mixed', title: 'Full Mixed Mock (all four subjects)', description: 'A mix of every subject, like Kent and GL style tests.', subject: 'mixed', minutes: 45, questionIds: [...mathsMix(20), ...englishMix(12), ...ids('vr'), ...ids('nvr')] },
 ]
-export const examById = (id: string) => EXAMS.find((e) => e.id === id)
+
+/** A short first look at all four subjects. Kept out of EXAMS so it can be shown on its own. */
+export const BASELINE: ExamDef = {
+  id: 'baseline', title: 'Where am I now?', subject: 'mixed', minutes: 30,
+  description: 'A 30-minute test with a bit of all four subjects. It shows what you can already do and where to start.',
+  questionIds: [...mathsMix(16), ...fromTopics(GRAMMAR_IDS.slice(0, 4), 1), ...fromTopics(PUNCT_IDS.slice(0, 4), 1), ...fromTopics(['comp-retrieval'], 3), ...fromTopics(SPELL_IDS.slice(0, 2), 1), ...spread(ids('vr'), 6), ...spread(ids('nvr'), 6)],
+}
+export const examById = (id: string) => (id === BASELINE.id ? BASELINE : EXAMS.find((e) => e.id === id))

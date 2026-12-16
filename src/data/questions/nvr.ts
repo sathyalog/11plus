@@ -46,8 +46,8 @@ export const NVR = [
     [fig([sh('diamond', { size: 0.4 })]), fig([sh('triangle', { size: 0.8 })]), fig([sh('diamond', { size: 0.8 })]), fig([sh('square', { size: 0.4 })])], 2,
     'The shape gets bigger. The small diamond becomes a large diamond.',
     { layout: 'analogy', figures: [fig([sh('triangle', { size: 0.4 })]), fig([sh('triangle', { size: 0.8 })]), fig([sh('diamond', { size: 0.4 })])] }),
-  n('nv-an-3', 'analogy', 'First is to second as third is to ?', [arrow(0), arrow(90), arrow(270), arrow(180)], 2,
-    'The arrow is reflected so it points the opposite way (up to down). Pointing right becomes pointing left.',
+  n('nv-an-3', 'analogy', 'First is to second as third is to ?', [arrow(0), arrow(45), arrow(270), arrow(180)], 2,
+    'The arrow makes a half turn, so it points the opposite way: up becomes down. In the same way, pointing right becomes pointing left.',
     { layout: 'analogy', figures: [arrow(0), arrow(180), arrow(90)] }),
 
   // ── Series ──

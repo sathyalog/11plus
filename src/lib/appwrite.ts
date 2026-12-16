@@ -26,7 +26,7 @@ export interface Prefs { avatar?: string }
 export type CloudUser = Models.User<Prefs>
 
 /** The part of a profile that is saved in Appwrite (name and icon live on the Appwrite user itself). */
-export interface RemoteProfile { yearGroup?: number; gender?: Gender; countyId?: string | null; onboarded?: boolean; plan?: Plan; words?: string[]; spellMiss?: string[]; spellRuns?: SpellRun[]; vocab?: Record<string, number> }
+export interface RemoteProfile { yearGroup?: number; gender?: Gender; countyId?: string | null; onboarded?: boolean; plan?: Plan; words?: string[]; spellMiss?: string[]; spellRuns?: SpellRun[]; vocab?: Record<string, number>; weekGoal?: number }
 
 export const emailFor = (name: string) => `${name.toLowerCase().replace(/[^a-z0-9]/g, '')}@brainy11plus.app`
 export const passwordFor = (pin: string) => `Brainy-${pin}`

@@ -112,6 +112,15 @@ export default function WorksheetsPage() {
         </CardContent></Card>
       </div>
       {built && showGate && !parentUnlocked && <div className="mt-4"><Gate /></div>}
+      <Card className="mt-6"><CardHeader><CardTitle>📄 A full practice paper from another site</CardTitle></CardHeader><CardContent className="space-y-3">
+        <p>Explore Learning publishes a free multiple-choice sample test covering English, maths, verbal reasoning and non-verbal reasoning. No sign-up needed. Print the test, and keep the answers for marking it together afterwards.</p>
+        <ul className="ml-5 list-disc space-y-1 text-sm"><li>Do it untimed the first time, so the question types become familiar.</li><li>Time the next paper once the format is comfortable.</li><li>Talk through the questions that went wrong, then practise those topics here.</li></ul>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild><a href="https://assets.ctfassets.net/aj53l2bs72uc/6f09ocdw1mI9H6gklGPxsB/fb724ca65de1ed9b8caed2223cc4c0f9/Multiple_Choice_Sample_Test_Book.pdf" target="_blank" rel="noreferrer"><FileDown className="h-4 w-4" />Practice test (PDF)</a></Button>
+          <Button asChild variant="outline"><a href="https://assets.ctfassets.net/aj53l2bs72uc/4XC5Exi2QFsBjIqXgvlnIF/204823be2a803ab019841a219538fe68/Sample_Test_Book_Answers.pdf" target="_blank" rel="noreferrer"><KeyRound className="h-4 w-4" />Answers, for parents (PDF)</a></Button>
+        </div>
+        <p className="text-xs text-muted-foreground">Source: <a className="underline" href="https://www.explorelearning.co.uk/past-papers/11-plus" target="_blank" rel="noreferrer">Explore Learning, 11 Plus practice papers</a></p>
+      </CardContent></Card>
     </>
   )
 }

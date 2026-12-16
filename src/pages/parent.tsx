@@ -101,7 +101,7 @@ export default function ParentPage() {
         </TabsContent>
         <TabsContent value="data">
           <Card><CardContent className="space-y-3 pt-5">
-            <p>Everything is stored in this browser only. Download a backup so progress is not lost if the browser data is cleared, or to move to another device.</p>
+            <p>Exam and practice results, the study plan, spellings and saved words are saved to your child's account, so they are there on any device they sign in on. The parent password is kept in this browser only. You can also download a backup file of what is on this device.</p>
             <div className="flex flex-wrap gap-3">
               <Button onClick={download}><Download className="h-4 w-4" /> Download backup</Button>
               <Button variant="outline" onClick={() => file.current?.click()}><Upload className="h-4 w-4" /> Restore from backup</Button>

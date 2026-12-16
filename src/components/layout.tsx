@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
-import { BookA, BookOpen, CalendarCheck, ChevronDown, Compass, GraduationCap, Home, Info, LogOut, MapPin, Menu, HelpCircle, MessageSquareText, PenLine, Target, TrendingUp, Printer, Rocket, Search, SpellCheck, ShieldCheck, Timer, X } from 'lucide-react'
+import { BookA, BookOpen, CalendarCheck, ChevronDown, Compass, GraduationCap, Home, Info, LogOut, MapPin, Menu, HelpCircle, MessageSquareText, Feather, PenLine, Target, TrendingUp, Printer, Rocket, Search, SpellCheck, ShieldCheck, Timer, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
@@ -26,6 +26,7 @@ const NAV: Entry[] = [
     { to: '/practice', label: 'Practise', icon: PenLine },
     { to: '/spellings', label: 'Spellings', icon: SpellCheck },
     { to: '/vocabulary', label: 'Vocabulary', icon: MessageSquareText },
+    { to: '/writing', label: 'Creative writing', icon: Feather },
     { to: '/mistakes', label: 'My mistakes', icon: Target },
     { to: '/progress', label: 'My progress', icon: TrendingUp },
     { to: '/worksheets', label: 'Worksheets', icon: Printer },

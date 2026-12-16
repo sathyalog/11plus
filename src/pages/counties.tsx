@@ -62,6 +62,7 @@ export function CountyDetail() {
           <p className="mt-3 text-sm text-muted-foreground">Dates and formats change. Check the council and school websites before you apply.</p>
         </CardContent></Card>
       </div>
+      {c.sources && <p className="mt-3 text-sm text-muted-foreground">Checked in December 2026 against: {c.sources.map((s, i) => <span key={s.url}>{i > 0 && ' · '}<a className="underline" href={s.url} target="_blank" rel="noreferrer">{s.label}</a></span>)}</p>}
       <h2 className="mb-3 mt-8 text-2xl font-black">Your syllabus for {c.name}</h2>
       <div className="grid gap-4 sm:grid-cols-2">
         {c.subjects.map((s) => (

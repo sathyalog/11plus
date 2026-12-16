@@ -1,6 +1,7 @@
 import { Check, X } from 'lucide-react'
 import type { Choice, Question } from '@/data/types'
 import { SOURCES } from '@/data/sources'
+import { isCorrect } from '@/lib/marking'
 import { cn } from '@/lib/utils'
 import { FigureBox, FigureSvg } from './figure'
 import { Input } from './ui/input'
@@ -57,7 +58,7 @@ interface Props {
 
 export function QuestionCard({ q, number, value, onChange, review, showKey }: Props) {
   const correctIdx = q.type === 'mcq' ? Number(q.answer) : -1
-  const textOk = q.type === 'text' && value.toLowerCase().replace(/[^a-z0-9]/g, '') === q.answer.toLowerCase().replace(/[^a-z0-9]/g, '')
+  const textOk = q.type === 'text' && isCorrect(q, value)
   return (
     <div className="space-y-4">
       {q.passage && <div className="whitespace-pre-line rounded-xl border border-secondary/40 bg-secondary/10 p-4 text-base leading-relaxed">{q.passage}</div>}

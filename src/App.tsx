@@ -14,6 +14,7 @@ import WorksheetsPage from './pages/worksheets'
 import { SpellingRun, SpellingsPage } from './pages/spellings'
 import { VocabularyPage, VocabularySetPage } from './pages/vocabulary'
 import GuidePage from './pages/guide'
+import WritingPage from './pages/writing'
 import { MistakesPage, ProgressPage } from './pages/insights'
 import { MistakesRun, PracticePage, PracticeRun } from './pages/practice'
 import PlanPage from './pages/plan'
@@ -58,6 +59,7 @@ export default function App() {
       <Route path="/mistakes/practise" element={<Protected><MistakesRun /></Protected>} />
       <Route path="/progress" element={<Protected><ProgressPage /></Protected>} />
       <Route path="/guide" element={<Protected><GuidePage /></Protected>} />
+      <Route path="/writing" element={<Protected><WritingPage /></Protected>} />
       <Route path="/worksheets" element={<Protected><WorksheetsPage /></Protected>} />
       <Route path="/exams" element={<Protected><ExamsPage /></Protected>} />
       <Route path="/exams/:examId" element={<Protected><ExamRun /></Protected>} />

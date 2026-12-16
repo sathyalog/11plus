@@ -5,13 +5,15 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 const FEATURES: { emoji: string; name: string; to: string; when: string; how: string }[] = [
+  { emoji: '🧭', name: 'Where am I now?', to: '/exams/baseline', when: 'First, and again every term or so', how: 'A 30-minute test with a bit of all four subjects. It tells you which subject to start with and begins filling in My progress.' },
   { emoji: '📖', name: 'Learn', to: '/learn', when: 'When a topic is new', how: 'Read the theory, go through the worked examples, then try one yourself on paper.' },
   { emoji: '✏️', name: 'Practise', to: '/practice', when: 'Every day', how: 'Press Smart 10 for ten questions picked for you. Press Save my answers at the end, or nothing is recorded.' },
   { emoji: '🎯', name: 'My mistakes', to: '/mistakes', when: 'Twice a week', how: 'Every question you got wrong waits here. Get it right twice in a row and it goes away.' },
   { emoji: '🚦', name: 'My progress', to: '/progress', when: 'Every weekend', how: 'Red topics need practice, amber are getting there, green are strong. Pick next week’s topics from the red ones.' },
   { emoji: '🔤', name: 'Spellings', to: '/spellings', when: '3 times a week', how: 'Hear the word, read the clue, type it. 20 words a round, and missed words come back.' },
   { emoji: '💬', name: 'Vocabulary', to: '/vocabulary', when: 'One set a week', how: 'Learn five words, take the quiz, then use three of them in a short story.' },
-  { emoji: '⏱️', name: 'Exams', to: '/exams', when: 'Once or twice a month', how: 'A timed paper with no help. Go through the wrong answers together afterwards.' },
+  { emoji: '🖊️', name: 'Creative writing', to: '/writing', when: 'Once a fortnight', how: 'Plan with the story mountain for 5 minutes, write for 20, then go through the checklist together.' },
+  { emoji: '⏱️', name: 'Exams', to: '/exams', when: 'Once or twice a month', how: 'A timed paper with no help. Try it on the separate answer sheet, like many real tests. Afterwards, look at the score by subject and the questions that took too long.' },
   { emoji: '🖨️', name: 'Worksheets', to: '/worksheets', when: 'For a screen-free day', how: 'Print questions and work on paper. The real exam is usually on paper too, so this matters.' },
   { emoji: '📅', name: 'Mission plan', to: '/plan', when: 'At the start', how: 'Builds a week-by-week list of topics and lets you tick them off.' },
 ]

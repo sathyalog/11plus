@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { WeeklyGoal } from '@/components/weekly-goal'
 import { PageTitle } from '@/components/layout'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -39,6 +40,13 @@ export default function HomePage() {
           <Link to="/counties" className="mt-2 block w-full text-sm font-bold text-primary">Change county</Link>
         </CardContent></Card>
       </div>
+      {!mine.some((a) => a.refId === 'baseline') && (
+        <Card className="mt-4 border-primary"><CardContent className="flex flex-wrap items-center justify-between gap-3 pt-5">
+          <div><div className="text-lg font-black">🧭 Where am I now?</div><p className="text-muted-foreground">Take a 30-minute test across all four subjects to see where to start.</p></div>
+          <Button asChild><Link to="/exams/baseline">Find out</Link></Button>
+        </CardContent></Card>
+      )}
+      <WeeklyGoal />
       <h2 className="mb-3 mt-8 text-2xl font-black">Explore the planets</h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {SUBJECTS.map((s) => (
